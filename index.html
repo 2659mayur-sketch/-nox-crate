@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10110d">
+  <title>NOX CRATE — Personal DJ Library</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#"><span class="brand-mark">N</span><span>NOX <b>CRATE</b><small>PERSONAL DJ LIBRARY</small></span></a>
+    <nav>
+      <button class="nav-link active" data-view="dashboard">◫ <span>Overview</span></button>
+      <button class="nav-link" data-view="tracks">♫ <span>My Tracks</span></button>
+      <button class="nav-link" data-view="crates">▤ <span>My Crates</span></button>
+      <button class="nav-link" data-view="djs">◎ <span>DJ Watchlist</span></button>
+      <button class="nav-link" data-view="sets">◉ <span>DJ Sets</span></button>
+      <button class="nav-link" data-view="identify">⌕ <span>Track ID tools</span></button>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="local-note"><span class="live-dot"></span> Stored on this device<br><small>No account • No subscription</small></div>
+      <button class="nav-link" id="exportBtn">⇩ <span>Export backup</span></button>
+      <label class="nav-link import-label">⇧ <span>Import backup<input type="file" id="importFile" accept=".json,application/json" hidden></span></label>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div><p class="eyebrow">YOUR MUSIC. YOUR RULES.</p><h1 id="pageTitle">Overview</h1></div>
+      <div class="top-actions"><span class="storage-pill"><i></i> LOCAL LIBRARY</span><button class="primary" id="quickAdd">＋ Add track</button></div>
+    </header>
+    <section id="app"></section>
+    <footer>NOX CRATE <span>Independent DJ workspace · Your data stays in this browser</span></footer>
+  </main>
+
+  <dialog id="trackDialog">
+    <form id="trackForm" method="dialog">
+      <div class="dialog-head"><div><p class="eyebrow">LIBRARY ENTRY</p><h2 id="trackDialogTitle">Add a track</h2></div><button type="button" class="icon-btn" data-close="trackDialog">✕</button></div>
+      <input type="hidden" id="trackId">
+      <div class="form-grid">
+        <label class="wide">Track title *<input id="trackTitle" required placeholder="e.g. Move — Edit / Remix"></label>
+        <label>Artist<input id="trackArtist" placeholder="Artist name"></label>
+        <label>Genre<select id="trackGenre"><option>Afro House</option><option>Bollytech</option><option>Bollywood</option><option>Tech House</option><option>Melodic House</option><option>Techno</option><option>House</option><option>Other</option></select></label>
+        <label>BPM<input id="trackBpm" type="number" min="1" max="300" placeholder="124"></label>
+        <label>Key<input id="trackKey" placeholder="e.g. 8A"></label>
+        <label class="wide">Track / streaming / download URL<input id="trackUrl" type="url" placeholder="https://..."></label>
+        <label class="wide">Notes<textarea id="trackNotes" rows="2" placeholder="Where you heard it, mix notes, cue ideas..."></textarea></label>
+        <label class="wide">Crate<select id="trackCrate"></select></label>
+      </div>
+      <div class="dialog-actions"><button type="button" class="secondary" data-close="trackDialog">Cancel</button><button class="primary" type="submit">Save track</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="crateDialog">
+    <form id="crateForm" method="dialog">
+      <div class="dialog-head"><div><p class="eyebrow">ORGANIZE YOUR SOUND</p><h2>New crate</h2></div><button type="button" class="icon-btn" data-close="crateDialog">✕</button></div>
+      <label>Crate name *<input id="crateName" required placeholder="e.g. Peak-time Afro"></label>
+      <label>Description<input id="crateDescription" placeholder="What belongs in this crate?"></label>
+      <div class="dialog-actions"><button type="button" class="secondary" data-close="crateDialog">Cancel</button><button class="primary" type="submit">Create crate</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="djDialog">
+    <form id="djForm" method="dialog">
+      <div class="dialog-head"><div><p class="eyebrow">DJ WATCHLIST</p><h2>Add a DJ</h2></div><button type="button" class="icon-btn" data-close="djDialog">✕</button></div>
+      <label>DJ / artist name *<input id="djName" required placeholder="DJ name"></label>
+      <label>Profile URL<input id="djUrl" type="url" placeholder="Instagram / SoundCloud / YouTube"></label>
+      <label>Notes<input id="djNotes" placeholder="Sound, tracks to check, etc."></label>
+      <div class="dialog-actions"><button type="button" class="secondary" data-close="djDialog">Cancel</button><button class="primary" type="submit">Add DJ</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="setDialog">
+    <form id="setForm" method="dialog">
+      <div class="dialog-head"><div><p class="eyebrow">MIX RESEARCH</p><h2>Save a DJ set</h2></div><button type="button" class="icon-btn" data-close="setDialog">✕</button></div>
+      <label>Set / mix title *<input id="setTitle" required placeholder="Artist — Live at..."></label>
+      <label>DJ name<input id="setDj" placeholder="DJ / artist"></label>
+      <label>Mix URL<input id="setUrl" type="url" placeholder="YouTube / SoundCloud / Mixcloud URL"></label>
+      <label>Tracklist / notes<textarea id="setNotes" rows="4" placeholder="Paste tracklist, timestamps, or notes here..."></textarea></label>
+      <div class="dialog-actions"><button type="button" class="secondary" data-close="setDialog">Cancel</button><button class="primary" type="submit">Save set</button></div>
+    </form>
+  </dialog>
+  <script src="app.js"></script>
+</body>
+</html>

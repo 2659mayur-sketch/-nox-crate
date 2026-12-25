@@ -1,0 +1,9 @@
+{
+  "name": "NOX CRATE — Personal DJ Library",
+  "short_name": "NOX CRATE",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0d0f0b",
+  "theme_color": "#10110d",
+  "icons": [{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}
